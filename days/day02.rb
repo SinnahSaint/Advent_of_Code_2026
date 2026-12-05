@@ -71,7 +71,28 @@ module Days
     end
 
     def part_b
-      "PENDING_B"
+      order = {
+        "r" => 1,
+        "v" => 2,
+        "b" => 3,
+        "g" => 4,
+        "y" => 5,
+        "o" => 6,
+      }
+
+      steps = @puzzle_input.strip.chars.sort do |a, b|
+        order[a] <=> order[b]
+      end
+
+      # puts the starting r at the front
+      steps.unshift("r")
+
+      total = 0
+      steps.each_cons(2) do |current, instruction|
+        total += DISTANCES[current][instruction]
+      end
+
+      total
     end
 
     private

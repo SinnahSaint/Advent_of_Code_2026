@@ -26,16 +26,24 @@ RSpec.describe "Days::Day02" do
   end
 
   describe "#part_b" do
-    let(:day_runner) { Days::Day02.new(puzzle_input) }
-
-    let(:puzzle_input) do
-      <<~INPUT
-        placeholder
-      INPUT
+    it "returns the correct value for example 1" do
+      day_runner = Days::Day02.new("rybryb")
+      expect(day_runner.part_b).to eq 32
     end
 
-    it "returns the correct value for part B" do
-      expect(day_runner.part_b).to eq "PENDING_B"
+    it "returns the correct value for example 2" do
+      day_runner = Days::Day02.new("vrvbvg")
+      expect(day_runner.part_b).to eq 33
+    end
+
+    it "returns the correct value for example 3" do
+      day_runner = Days::Day02.new("groovyyoyo")
+      expect(day_runner.part_b).to eq 55
+    end
+
+    it "returns the correct value for example 4" do
+      day_runner = Days::Day02.new("roygbvroygbvroygbv")
+      expect(day_runner.part_b).to eq 103
     end
   end
 end
