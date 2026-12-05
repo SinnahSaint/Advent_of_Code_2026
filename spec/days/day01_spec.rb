@@ -33,13 +33,13 @@ RSpec.describe "Days::Day01" do
 
   describe "#part_a" do
     it "returns the correct value for part A" do
-      expect(day_runner.part_a).to eq "186276"
+      expect(day_runner.part_a).to eq 186_276
     end
   end
 
   describe "#part_b" do
     it "returns the correct value for part B" do
-      expect(day_runner.part_b).to eq "193050"
+      expect(day_runner.part_b).to eq 193_050
     end
   end
 end

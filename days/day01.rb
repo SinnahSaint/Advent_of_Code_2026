@@ -19,11 +19,9 @@ module Days
 
       numbers = keys.map(&:to_i)
 
-      total = numbers.reduce do |result, next_value|
+      numbers.reduce do |result, next_value|
         result * next_value
       end
-
-      total.to_s
     end
 
     def part_a
