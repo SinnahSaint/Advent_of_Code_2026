@@ -7,7 +7,23 @@ module Days
     end
 
     def part_a
-      "PENDING_A"
+      lines = @puzzle_input.lines
+
+      tally = lines.tally
+
+      sorted = tally.sort_by { |key, value| value }
+
+      pairs = sorted.last(3)
+
+      keys = pairs.to_h.keys
+
+      numbers = keys.map(&:to_i)
+
+      total = numbers.reduce do |result, next_value|
+        result * next_value
+      end
+
+      total.to_s
     end
 
     def part_b
