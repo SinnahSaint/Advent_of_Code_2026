@@ -17,7 +17,10 @@ module Days
     def total_pairs(pairs)
       keys = pairs.to_h.keys
 
-      numbers = keys.map(&:to_i)
+      # edited so I can read it instead of the clever short thing
+      numbers = keys.map do |key|
+        key.to_i
+      end
 
       numbers.reduce do |result, next_value|
         result * next_value
