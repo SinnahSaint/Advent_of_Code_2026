@@ -4,7 +4,7 @@ require_relative "../../days/day03"
 
 RSpec.describe "Days::Day03" do
   # 1
-  let(:example1) do
+  let(:exampleA1) do
     <<~INPUT
       #.###
       .##.#
@@ -15,7 +15,7 @@ RSpec.describe "Days::Day03" do
   end
 
   # 2
-  let(:example2) do
+  let(:exampleA2) do
     <<~INPUT
       #...#
       .....
@@ -25,7 +25,7 @@ RSpec.describe "Days::Day03" do
     INPUT
   end
   # 5
-  let(:example3) do
+  let(:exampleA3) do
     <<~INPUT
       #.#.#
       .....
@@ -35,7 +35,7 @@ RSpec.describe "Days::Day03" do
     INPUT
   end
   # 30
-  let(:example4) do
+  let(:exampleA4) do
     <<~INPUT
       #####
       #####
@@ -47,29 +47,95 @@ RSpec.describe "Days::Day03" do
 
   describe "#part_a" do
     it "returns the correct value for part A example 1" do
-      day_runner = Days::Day03.new(example1)
+      day_runner = Days::Day03.new(exampleA1)
       expect(day_runner.part_a).to eq 1
     end
 
     it "returns the correct value for part A example 2" do
-      day_runner = Days::Day03.new(example2)
+      day_runner = Days::Day03.new(exampleA2)
       expect(day_runner.part_a).to eq 2
     end
 
     it "returns the correct value for part A example 3" do
-      day_runner = Days::Day03.new(example3)
+      day_runner = Days::Day03.new(exampleA3)
       expect(day_runner.part_a).to eq 5
     end
 
     it "returns the correct value for part A example 4" do
-      day_runner = Days::Day03.new(example4)
+      day_runner = Days::Day03.new(exampleA4)
       expect(day_runner.part_a).to eq 30
     end
   end
 
+  # 1
+  let(:exampleB1) do
+    <<~INPUT
+      ....#..
+      .......
+      #......
+      .......
+      ......#
+      .......
+      ..#....
+    INPUT
+  end
+
+  # 6
+  let(:exampleB2) do
+    <<~INPUT
+      ..#....
+      ....#..
+      .#....#
+      ...#...
+      #....#.
+      ..#....
+      ....#..
+    INPUT
+  end
+
+  #  5
+  let(:exampleB3) do
+    <<~INPUT
+      #.###
+      .##.#
+      ##.##
+      .#.#.
+      .##.#
+    INPUT
+  end
+
+  # 196
+  let(:exampleB4) do
+    <<~INPUT
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+    INPUT
+  end
+
   describe "#part_b" do
-    xit "returns the correct value for part B" do
-      expect(day_runner.part_b).to eq "PENDING_B"
+    it "returns the correct value for part B example B1" do
+      day_runner = Days::Day03.new(exampleB1)
+      expect(day_runner.part_b).to eq 1
+    end
+
+    it "returns the correct value for part B example B2" do
+      day_runner = Days::Day03.new(exampleB2)
+      expect(day_runner.part_b).to eq 6
+    end
+
+    it "returns the correct value for part B example B3" do
+      day_runner = Days::Day03.new(exampleB3)
+      expect(day_runner.part_b).to eq 5
+    end
+
+    it "returns the correct value for part B example B4" do
+      day_runner = Days::Day03.new(exampleB4)
+      expect(day_runner.part_b).to eq 196
     end
   end
 end
