@@ -6,15 +6,15 @@ module Days
       @puzzle_input = puzzle_input
     end
 
-    def part_a
+    def get_sorted
       lines = @puzzle_input.lines
 
       tally = lines.tally
 
-      sorted = tally.sort_by { |key, value| value }
+      tally.sort_by { |key, value| value }
+    end
 
-      pairs = sorted.last(3)
-
+    def total_pairs(pairs)
       keys = pairs.to_h.keys
 
       numbers = keys.map(&:to_i)
@@ -26,8 +26,20 @@ module Days
       total.to_s
     end
 
+    def part_a
+      sorted = get_sorted
+
+      pairs = sorted.last(3)
+
+      total_pairs(pairs)
+    end
+
     def part_b
-      "PENDING_B"
+      sorted = get_sorted
+
+      pairs = sorted.first(3)
+
+      total_pairs(pairs)
     end
 
     private
