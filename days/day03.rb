@@ -44,6 +44,26 @@ module Days
 
     def part_b
       "PENDING_B"
+      # Thoughts:
+      # - dykestra? mamhatan distance from/to all the trees?
+      #   - not sure if tat would give us funky shapes but I'm not sure how it could (assuming we have the shortest distances)
+      #
+      # - anchoring top left means just short of 1/4 rotation clockwise does cover all possible squares
+      #   - rotation counter clockwise imediately raises top right to higher row so it would have been caught already
+      #   - rotation to full 1/4 circle means bottom left lies on same row as top left and would have been caught earlier
+      #
+      # - this means all valid rotated squares have:
+      #     - TopRight is always to the right of TopLeft/Anchor, and BottomLeft to the left of TopLeft.
+      #     - TR & BL are on rows lower than TL
+      #     - BottomRight could be any column/row between/below TR & BL (assuming correct sidelengths)
+      #
+      # - going to need guardrails to catch corner checks leaving the grid
+      #   - permutations that leave the grid clearly won't have trees in those spots so they won't count
+      #   - others in the arc may exist
+      # -  tiny squares where the corners abutt are not rotateable. (there must be space between to rotate)
+      #   - eg: .##. They can't rotate because they'd have to have a space .#. and that's really a #.#
+      #         .##.                                                       #.#                     ...
+      #                                                                    .#.                     #.#
     end
 
     private
