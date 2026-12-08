@@ -62,15 +62,10 @@ module Days
 
         (1..max_steps).each do |slide|
           topright = @grid[y + slide][x + side_length - slide]
-          next slide unless topright == "#"
-
           bottomleft = @grid[y + side_length - slide][x - slide]
-          next slide unless bottomleft == "#"
-
           bottomright = @grid[y + side_length][x + side_length - slide - slide]
-          next slide unless bottomright == "#"
 
-          tilted_found += 1
+          tilted_found += 1 if topright == "#" && bottomleft == "#" && bottomright == "#"
         end
       end
       tilted_found
