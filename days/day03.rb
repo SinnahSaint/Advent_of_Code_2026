@@ -11,7 +11,6 @@ module Days
     end
 
     def part_a
-      # finding top left trees
       @grid.each_with_index do |row, y|
         row.each_with_index do |cell, x|
           next if cell == "."
@@ -22,44 +21,74 @@ module Days
       @squares
     end
 
-    def count_straight_squares(anchor_y, anchor_x)
+    def count_straight_squares(y, x)
       squares_found = 0
-      largest_square = max_straight_sidelength(anchor_x, anchor_y)
+      largest_square = max_straight_sidelength(y, x)
 
       (1..largest_square).each do |side_length|
         # topleft = grid[y][x] will be a tree because we don't get here if it isn't
-        topright = @grid[anchor_y][anchor_x + side_length]
-        bottomleft = @grid[anchor_y + side_length][anchor_x]
-        bottomright = @grid[anchor_y + side_length][anchor_x + side_length]
+        topright = @grid[y][x + side_length]
+        bottomleft = @grid[y + side_length][x]
+        bottomright = @grid[y + side_length][x + side_length]
 
         squares_found += 1 if topright == "#" && bottomleft == "#" && bottomright == "#"
       end
       squares_found
     end
 
-    def max_horizontal(anchor_x, anchor_y)
-      row = @grid[anchor_y]
-      row.length - anchor_x - 1
+    def max_horizontal(y, x)
+      row = @grid[y]
+      row.length - x - 1
     end
 
-    def max_vertical(anchor_y)
-      @grid.length - anchor_y - 1
+    def max_vertical(y)
+      @grid.length - y - 1
     end
 
-    def max_straight_sidelength(anchor_x, anchor_y)
-      [max_horizontal(anchor_x, anchor_y), max_vertical(anchor_y)].min
+    def max_straight_sidelength(y, x)
+      [max_horizontal(y, x), max_vertical(y)].min
     end
 
-    def max_tilted_sidelength(anchor_x, anchor_y)
-      [max_horizontal(anchor_x, anchor_y), max_vertical(anchor_y)].max
+    def max_tilted_sidelength(y, x)
+      [max_horizontal(y, x), max_vertical(y)].max
     end
 
-    def max_rotation_steps(anchor_x, anchor_y)
-      [anchor_x, max_vertical].min
+    def max_rotation_steps(x, side_length)
+      [x, side_length - 1].min
+    end
+
+    def count_tilted_squares(y, x)
+      tilted_found = 0
+      largest_square = max_tilted_sidelength(y, x)
+
+      (1..largest_square).each do |side_length|
+        max_steps = max_rotation_steps(x, side_length)
+        (1..max_steps).each do |slide|
+          topright = @grid[y + slide][x + side_length - slide]
+          next unless topright == "#"
+
+          bottomleft = @grid[y + side_length - slide][x + slide]
+          next unless bottomleft == "#"
+
+          bottomright = @grid[y + side_length][x + side_length - slide - slide]
+          next unless bottomright == "#"
+
+          tilted_found += 1
+        end
+      end
+      tilted_found
     end
 
     def part_b
-      "PENDING_B"
+      @grid.each_with_index do |row, y|
+        row.each_with_index do |cell, x|
+          next if cell == "."
+
+          @squares += count_straight_squares(y, x)
+          @squares += count_tilted_squares(y, x)
+        end
+      end
+      @squares
 
       # Thoughts:
       # - dykestra? mamhatan distance from/to all the trees?
