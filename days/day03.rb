@@ -59,7 +59,7 @@ module Days
       # can't tilt sidelength 1
       (2..largest_square).each do |side_length|
         max_steps = [x, side_length - 1].min
-        # found the problem! https://www.rubyguides.com/2019/09/ruby-next-break-keywords/
+
         (1..max_steps).each do |slide|
           topright = @grid[y + slide][x + side_length - slide]
           next slide unless topright == "#"
