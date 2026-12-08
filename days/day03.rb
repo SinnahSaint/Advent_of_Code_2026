@@ -53,16 +53,12 @@ module Days
       [max_horizontal(y, x), max_vertical(y)].max
     end
 
-    def max_rotation_steps(x, side_length)
-      [x, side_length - 1].min
-    end
-
     def count_tilted_squares(y, x)
       tilted_found = 0
       largest_square = max_tilted_sidelength(y, x)
 
-      (1..largest_square).each do |side_length|
-        max_steps = max_rotation_steps(x, side_length)
+      (2..largest_square).each do |side_length|
+        max_steps = [x, side_length - 1].min
         (1..max_steps).each do |slide|
           topright = @grid[y + slide][x + side_length - slide]
           next unless topright == "#"
@@ -117,3 +113,51 @@ module Days
     attr_reader :puzzle_input
   end
 end
+
+# okay so
+#
+# | . # . # . .
+# | . . . . . .
+# | . # . # . .
+# This square has a side_length of 2, and a max_tilt of 1 due to x being 1
+# (the other half of max-tilt is also 1 )
+#
+# | . # . . # .
+# | . . . . . .
+# | . . . . . .
+# | . # . . # .
+#
+# This square has a sidelength of 3 and a max_tilt of 1 due to x being 1
+# (the other half of max_tilt is 2)
+#
+# | . . . . . . # . . #
+# | . . . . . . . . . .
+# | . . . . . . . . . .
+# | . . . . . . # . . #
+#
+# This square has
+#
+#
+# yeah, no, it's impossibe for bottom right to catch up with bottom left before the x kicks in for the left
+# So the problem is likely out of bounds on the right.... no that's dumb. The right and bottom can't go out of bounds
+# Am I stopping before 90*?
+#
+#
+# | . . # . # . . . # . |   Side length 2
+# | . . . . . . . # . # |
+# | . . # . # . . . # . |   one step
+# | . . . . . . . . . . |
+# | . # . . # . . . . . |   side length 3
+# | . . . . . . . . . . |
+# | . . . . . . . . . . |
+# | . # . . # . . . . . |
+# | . . . . . . . . . . |
+# | . . . . . # . . . . |   two steps
+# | . . . # . . . . . . |
+# | . . . . . . # . . . |
+# | . . . . # . . . . . |
+#
+#
+# oh wait a tick... I'm tryign to tilt length 1 arg...
+#
+# well that fixed that but didn't help
