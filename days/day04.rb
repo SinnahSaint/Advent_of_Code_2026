@@ -7,15 +7,41 @@ module Days
     end
 
     def part_a
-      "PENDING_A"
-      # thoughts:
-      # they all seem to have 8 or less
-      # possibles are r,o,y,g,b,v
-      # any with all ? or only 1 kind of letter = 1 instruction
-      # any with multiple kinda of letters will have at least that many instructions(but maybe more)
-      #
-      # Pretty sure this is the kinda thing I'm looking for but still working on a solid comprehension
-      # https://stackoverflow.com/questions/29481088/how-can-i-tell-if-a-string-repeats-itself-in-python
+      barcodes = @puzzle_input.lines
+      total_instructions = barcodes.each do |barcode|        
+        # 1 = loop for each line
+        instructions = (1...barcode.length) do |num|       
+          # 2 = loop to find length of instructions
+          prefix = barcode.first(num)
+          multiples = 1
+          max_length = barcode.length
+          
+          # 3 = loop multiples of prefix to test solution
+            test_instr = prefix * multiples
+        
+            # (clip to length) if test_instr.length > barcode.length
+            # (clip to length) if barcode_length > test_instr.length
+            
+          
+
+            unless match_arrays(barcode.chars, test_instr.chars)
+              break #(out of loop3 for new prefix)
+            
+            if test_instr.length < max.length
+              multiples += 1 next #(in loop 3 for bigger multiple) 
+            #
+            # Thanks to those conditionals, we only continue if
+            #  the test_instr matches the entirelength of the barcode
+            # need to break out of 3 and 2 to get the next barcode      
+          # end
+          num
+        end
+      end
+    end
+    def match_arrays(true_set,possible_match)
+      # if a ? in possible_match paired with a letter in true_set, 
+      # replace that ? in prefix with the letter 
+      #(eg: prefix [b?]->[br] so later multiples would be [brbrbr])
     end
 
     def part_b
