@@ -27,3 +27,37 @@ module Days
     attr_reader :puzzle_input
   end
 end
+
+# THOUGHTS
+#
+# # thinking about day 4
+
+# ```plain
+#             b?brb?v
+# repeater:   checks          with?set
+# b:          bbbX
+# b?          b?bRbRX         bR
+# b?b:        b?bX
+# b?br:       b?brb?X
+# b?brb:      b?brbbV         bVbrb
+# yay done answer = 5
+# ```
+
+# find length of input L
+
+# 1..L do |n|
+#   prefix(including_qs) = input first n chars #"b?"
+
+#   multiples = 1
+#   loop
+#     test_prefixes = prefix * multiples
+#     #"b?","b?b?","brbrbr","brbrbrbr"
+#     does input start with test_prefixes (clipped to input-length) (allowing for ?)
+#       start with means check each letter matches or ? handling
+
+#     if a ? had to match a letter, replace that ? in prefix with the letter # prefix (b?) => (br)
+#     if could not match, exit loop break
+#     multiples += 1
+#   end
+#   if got to end of input, return N
+# end
