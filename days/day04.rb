@@ -8,40 +8,50 @@ module Days
 
     def part_a
       barcodes = @puzzle_input.lines
-      total_instructions = barcodes.each do |barcode|        
-        # 1 = loop for each line
-        instructions = (1...barcode.length) do |num|       
-          # 2 = loop to find length of instructions
+      total_instructions=0
+      # 1 -> loop for each line
+      barcodes.each do |barcode|        
+        max_length = barcode.length
+        # 2 -> loop to find length of instructions
+        (1...max.length) do |num|       
           prefix = barcode.first(num)
           multiples = 1
-          max_length = barcode.length
-          
-          # 3 = loop multiples of prefix to test solution
+          # 3 -> loop multiples of prefix to test solution
+          #which loop?
+            solved=false 
             test_instr = prefix * multiples
         
-            # (clip to length) if test_instr.length > barcode.length
-            # (clip to length) if barcode_length > test_instr.length
-            
-          
+            clip(test_instr,barcode) if test_instr.length > barcode.length
+            clip(test_instr,barcode) if barcode_length > test_instr.length
 
-            unless match_arrays(barcode.chars, test_instr.chars)
+            unless match_strings(barcode, test_instr)
               break #(out of loop3 for new prefix)
+            end
             
             if test_instr.length < max.length
-              multiples += 1 next #(in loop 3 for bigger multiple) 
-            #
+              multiples += 1
+              next #(in loop 3 for bigger multiple) 
+            end
             # Thanks to those conditionals, we only continue if
             #  the test_instr matches the entirelength of the barcode
             # need to break out of 3 and 2 to get the next barcode      
-          # end
-          num
+            
+          end
+          total_instructions += num
+          break
         end
       end
+      total_instructions
+    end
+    def clip(big,small)
+      true
     end
     def match_arrays(true_set,possible_match)
-      # if a ? in possible_match paired with a letter in true_set, 
+      true_set.chars == possible_match.chars
+      # if a ? in possible_ma tch paired with a letter in true_set, 
       # replace that ? in prefix with the letter 
       #(eg: prefix [b?]->[br] so later multiples would be [brbrbr])
+      true
     end
 
     def part_b
