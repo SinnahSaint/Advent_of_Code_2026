@@ -7,7 +7,8 @@ module Days
     end
 
     def part_a
-      barcodes = @puzzle_input.lines
+      barcodes = @puzzle_input.lines.map(&:strip)
+
       total_instructions = 0
       # 1 -> loop for each line
       barcodes.each do |barcode|
@@ -15,7 +16,7 @@ module Days
         # 2 -> loop to find length of instructions
         solved = false
         (1..max).each do |num|
-          prefix = barcode[0..num]
+          prefix = barcode[0...num]
           multiples = 1
 
           # 3 -> loop multiples of prefix to test solution
@@ -23,20 +24,17 @@ module Days
             test_instr = prefix * multiples
 
             test_instr = clip(test_instr, barcode) if test_instr.length > barcode.length
-            barcode = clip(barcode, test_instr) if barcode.length > test_instr.length
 
-            unless match_strings(barcode, test_instr)
+            unless match_strings(clip(barcode, test_instr), test_instr)
               break # (out of loop3 for new prefix)
             end
 
             if test_instr.length < max
               multiples += 1
-              next # (in loop 3 for bigger multiple)
             else
               solved = true
+              break
             end
-
-            break if solved
           end
 
           if solved
@@ -49,7 +47,7 @@ module Days
     end
 
     def clip(big, small)
-      big[0..small.length]
+      big[0...small.length]
     end
 
     def match_strings(real_set, possible_match)
