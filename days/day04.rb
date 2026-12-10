@@ -22,7 +22,7 @@ module Days
             test_instr = prefix * multiples
         
             clip(test_instr,barcode) if test_instr.length > barcode.length
-            clip(test_instr,barcode) if barcode_length > test_instr.length
+            clip(barcode, test_instr) if barcode.length > test_instr.length
 
             unless match_strings(barcode, test_instr)
               break #(out of loop3 for new prefix)
@@ -33,7 +33,7 @@ module Days
               next #(in loop 3 for bigger multiple) 
             end
             # Thanks to those conditionals, we only continue if
-            #  the test_instr matches the entirelength of the barcode
+            #  the test_instr matches the entire length of the barcode
             # need to break out of 3 and 2 to get the next barcode      
             
           end
@@ -46,8 +46,8 @@ module Days
     def clip(big,small)
       true
     end
-    def match_arrays(true_set,possible_match)
-      true_set.chars == possible_match.chars
+    def match_arrays(real_set,possible_match)
+      real_set.chars == possible_match.chars
       # if a ? in possible_ma tch paired with a letter in true_set, 
       # replace that ? in prefix with the letter 
       #(eg: prefix [b?]->[br] so later multiples would be [brbrbr])
