@@ -11,54 +11,61 @@ module Days
       total_instructions = 0
       # 1 -> loop for each line
       barcodes.each do |barcode|
-        max_length = barcode.length
+        max = barcode.length
         # 2 -> loop to find length of instructions
-        (1..max.length).each do |num||
-          
-          prefix = barcode.first(num)
+        solved = false
+        (1..max).each do |num|
+          prefix = barcode[0..num]
           multiples = 1
-          
+
           # 3 -> loop multiples of prefix to test solution
-          # loop_while(solved == false) do
-            # solved = false
-            # test_instr = prefix * multiples
+          loop do
+            test_instr = prefix * multiples
 
-            # clip(test_instr, barcode) if test_instr.length > barcode.length
-            # clip(barcode, test_instr) if barcode.length > test_instr.length
+            test_instr = clip(test_instr, barcode) if test_instr.length > barcode.length
+            barcode = clip(barcode, test_instr) if barcode.length > test_instr.length
 
-            # unless match_strings(barcode, test_instr)
-            #   break #(out of loop3 for new prefix)
-            # end
-            
-            # if test_instr.length < max.length
-            #   multiples += 1
-            #   next #(in loop 3 for bigger multiple) 
-            # end
+            unless match_strings(barcode, test_instr)
+              break # (out of loop3 for new prefix)
+            end
 
-            # Thanks to those conditionals, we only continue if
-            #  the test_instr matches the entirelength of the barcode
-            # need to break out of 3 and 2 to get the next barcode      
-            # solved = true
-          # end
+            if test_instr.length < max
+              multiples += 1
+              next # (in loop 3 for bigger multiple)
+            else
+              solved = true
+            end
 
-          total_instructions += num
-          break
+            break if solved
+          end
+
+          if solved
+            total_instructions += num
+            break
+          end
         end
       end
       total_instructions
     end
 
     def clip(big, small)
-      true
+      big[0..small.length]
     end
 
-    def match_arrays(real_set,possible_match)
-      real_set.chars.each_with_index do |char, i|
-      next if char == "?"
-      next if char == possible_match.chars[i]
-      # if a ? in possible_ma tch paired with a letter in true_set, 
-      # replace that ? in prefix with the letter 
-      #(eg: prefix [b?]->[br] so later multiples would be [brbrbr])
+    def match_strings(real_set, possible_match)
+      match = real_set.chars.each_index do |i|
+        real = real_set.chars[i]
+        poss = possible_match.chars[i]
+
+        next if real == "?"
+
+        poss = real if poss == "?" # real can't be ? because we would have skipped forward
+        break false if real == !poss
+      end
+
+      return false unless match
+
+      prefix = possible_match
       true
     end
 
