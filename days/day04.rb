@@ -4,6 +4,7 @@ module Days
   class Day04
     def initialize(puzzle_input)
       @puzzle_input = puzzle_input
+      @prefix = ""
     end
 
     def part_a
@@ -16,13 +17,11 @@ module Days
         # 2 -> loop to find length of instructions
         solved = false
         (1..max).each do |num|
-          prefix = barcode[0...num]
-          multiples = 1
-
+          @prefix = barcode[0...num]
+          @multiples = 1
           # 3 -> loop multiples of prefix to test solution
           loop do
-            test_instr = prefix * multiples
-
+            test_instr = @prefix * @multiples
             test_instr = clip(test_instr, barcode) if test_instr.length > barcode.length
 
             unless match_strings(clip(barcode, test_instr), test_instr)
@@ -30,7 +29,7 @@ module Days
             end
 
             if test_instr.length < max
-              multiples += 1
+              @multiples += 1
             else
               solved = true
               break
@@ -51,20 +50,26 @@ module Days
     end
 
     def match_strings(real_set, possible_match)
-      match = real_set.chars.each_index do |i|
-        real = real_set.chars[i]
-        poss = possible_match.chars[i]
+      real = real_set.chars
+      poss = possible_match.chars
+      puts "matching #{possible_match} to the real #{real_set}"
 
-        next if real == "?"
+      real.each_index do |i|
+        next if real[i] == "?"
 
-        poss = real if poss == "?" # real can't be ? because we would have skipped forward
-        break false if real == !poss
+        puts "#{real[i]} vs #{poss[i]}"
+
+        if poss[i] == "?"
+          puts "before: prefix = #{@prefix}"
+          @prefix.gsub!("?", real[i])
+          puts "after: prefix = #{@prefix}"
+          puts "poss=#{poss[i]} & real=#{real[i]}"
+          poss[i] = real[i]
+          puts "poss=#{poss[i]} & real=#{real[i]}"
+        end
+        puts "#{@prefix}"
+        return true if real[i] == poss[i]
       end
-
-      return false unless match
-
-      prefix = possible_match
-      true
     end
 
     def part_b
@@ -76,37 +81,3 @@ module Days
     attr_reader :puzzle_input
   end
 end
-
-# THOUGHTS
-#
-# # thinking about day 4
-
-# ```plain
-#             b?brb?v
-# repeater:   checks          with?set
-# b:          bbbX
-# b?          b?bRbRX         bR
-# b?b:        b?bX
-# b?br:       b?brb?X
-# b?brb:      b?brbbV         bVbrb
-# yay done answer = 5
-# ```
-
-# find length of input L
-
-# 1..L do |n|
-#   prefix(including_qs) = input first n chars #"b?"
-
-#   multiples = 1
-#   loop
-#     test_prefixes = prefix * multiples
-#     #"b?","b?b?","brbrbr","brbrbrbr"
-#     does input start with test_prefixes (clipped to input-length) (allowing for ?)
-#       start with means check each letter matches or ? handling
-
-#     if a ? had to match a letter, replace that ? in prefix with the letter # prefix (b?) => (br)
-#     if could not match, exit loop break
-#     multiples += 1
-#   end
-#   if got to end of input, return N
-# end
