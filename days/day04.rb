@@ -3,19 +3,18 @@
 module Days
   class Day04
     def initialize(puzzle_input)
-      @puzzle_input = puzzle_input
+      @barcodes = puzzle_input.lines.map(&:strip)
+      @total_instructions = 0
     end
 
     def part_a
-      "PENDING_A"
-      # thoughts:
-      # they all seem to have 8 or less
-      # possibles are r,o,y,g,b,v
-      # any with all ? or only 1 kind of letter = 1 instruction
-      # any with multiple kinda of letters will have at least that many instructions(but maybe more)
-      #
-      # Pretty sure this is the kinda thing I'm looking for but still working on a solid comprehension
-      # https://stackoverflow.com/questions/29481088/how-can-i-tell-if-a-string-repeats-itself-in-python
+      @barcodes.each do |barcode|
+        (1..barcode.length).each do |count|
+          letter_set = barcode[0...count]
+          @total_instructions += count if check_letter_sets(barcode, letter_set)
+        end
+      end
+      @total_instructions
     end
 
     def part_b
@@ -24,11 +23,36 @@ module Days
 
     private
 
+    def check_letter_sets(barcode, letter_set)
+      (1...barcode.length).each do |repeat|
+        try = letter_set * repeat
+
+        break false unless try.chars.each_with_index do |char, index|
+          return true if barcode.chars[index].nil?
+
+          if char == "?"
+            letter_set.chars[index] = barcode.chars[index]
+            char = barcode.chars[index]
+          end
+
+          break false unless char == barcode.chars[index]
+        end
+      end
+    end
+
     attr_reader :puzzle_input
   end
 end
 
 # THOUGHTS
+# thoughts:
+# they all seem to have 8 or less
+# possibles are r,o,y,g,b,v
+# any with all ? or only 1 kind of letter = 1 instruction
+# any with multiple kinda of letters will have at least that many instructions(but maybe more)
+#
+# Pretty sure this is the kinda thing I'm looking for but still working on a solid comprehension
+# https://stackoverflow.com/questions/29481088/how-can-i-tell-if-a-string-repeats-itself-in-python
 #
 # # thinking about day 4
 
