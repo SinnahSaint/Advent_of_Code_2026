@@ -52,22 +52,14 @@ module Days
     def match_strings(real_set, possible_match)
       real = real_set.chars
       poss = possible_match.chars
-      puts "matching #{possible_match} to the real #{real_set}"
 
       real.each_index do |i|
         next if real[i] == "?"
 
-        puts "#{real[i]} vs #{poss[i]}"
-
         if poss[i] == "?"
-          puts "before: prefix = #{@prefix}"
-          @prefix.gsub!("?", real[i])
-          puts "after: prefix = #{@prefix}"
-          puts "poss=#{poss[i]} & real=#{real[i]}"
+          @prefix.gsub!(/\W+'?'/, real[i])
           poss[i] = real[i]
-          puts "poss=#{poss[i]} & real=#{real[i]}"
         end
-        puts "#{@prefix}"
         return true if real[i] == poss[i]
       end
     end
