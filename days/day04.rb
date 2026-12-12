@@ -10,11 +10,12 @@ module Days
     def part_a
       total_instructions = 0
       @barcodes.each do |barcode|
+        # puts "----------[#{barcode}]----------"
         (1..barcode.length).each do |count|
           @instructions = barcode[0...count]
+          # puts "TESTING prefix #{@instructions}"
           next unless check_instructions(barcode, @instructions)
 
-          puts @instructions
           total_instructions += count
           break
         end
@@ -29,20 +30,30 @@ module Days
     private
 
     def check_instructions(barcode, letter_group)
-      (1...barcode.length).each do |repeat|
-        try = letter_group * repeat
-        puts try
+      (1..barcode.length).each do |repeat|
+        try_str = letter_group * repeat
+        # puts "repeat=#{repeat} try_str=#{try_str}"
 
-        break false unless try.chars.each_with_index do |char, index|
-          return true if barcode.chars[index].nil?
+        try_str.chars.each_with_index do |try_char, index|
+          bar_char = barcode[index]
+          # puts "- TRY: #{try_char}, BAR: #{bar_char}"
 
-          if char == "?"
-            @instructions.chars[index] = barcode.chars[index]
-            letter_group.chars[index] = barcode.chars[index]
-            puts @instructions
-          end
+          # hard return - we've matched everything but walked off the end of barcode
+          # puts "-- walked off end" if bar_char.nil?
+          return true if bar_char.nil?
 
-          break false unless char == barcode.chars[index]
+          # skip if they match exactly or barcode has ? (matches anything)
+          # puts "-- skip bar_char is ? matches anything" if bar_char == "?"
+          next if bar_char == "?" || bar_char == try_char
+
+          # they are different, special case for try_char == "?""
+          # puts "-- abandon #{bar_char}!=#{try_char} and not ?" unless try_char == "?"
+          return false unless try_char == "?"
+
+          # replace the "relative" question mark in letter group
+          # puts "saving #{bar_char} into letter_group"
+          letter_group[index % letter_group.length] = bar_char
+          # puts "letter_group is now #{letter_group}"
         end
       end
     end
