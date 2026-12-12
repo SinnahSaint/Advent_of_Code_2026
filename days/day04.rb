@@ -12,10 +12,11 @@ module Days
       @barcodes.each do |barcode|
         (1..barcode.length).each do |count|
           @instructions = barcode[0...count]
-          if check_instructions(barcode, @instructions)
-            total_instructions += count
-            break
-          end
+          next unless check_instructions(barcode, @instructions)
+
+          puts @instructions
+          total_instructions += count
+          break
         end
       end
       total_instructions
@@ -30,13 +31,15 @@ module Days
     def check_instructions(barcode, letter_group)
       (1...barcode.length).each do |repeat|
         try = letter_group * repeat
+        puts try
 
         break false unless try.chars.each_with_index do |char, index|
           return true if barcode.chars[index].nil?
 
           if char == "?"
             @instructions.chars[index] = barcode.chars[index]
-            char = barcode.chars[index]
+            letter_group.chars[index] = barcode.chars[index]
+            puts @instructions
           end
 
           break false unless char == barcode.chars[index]
