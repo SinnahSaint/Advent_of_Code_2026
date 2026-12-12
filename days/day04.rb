@@ -4,6 +4,7 @@ module Days
   class Day04
     def initialize(puzzle_input)
       @barcodes = puzzle_input.lines.map(&:strip)
+      @giant_barcode = puzzle_input.gsub(/\n+/, "")
       @instructions = ""
     end
 
@@ -24,7 +25,16 @@ module Days
     end
 
     def part_b
-      "PENDING_B"
+      total_instructions = 0
+
+      (1..@giant_barcode.length).each do |count|
+        @instructions = @giant_barcode[0...count]
+        next unless check_instructions(@giant_barcode, @instructions)
+
+        total_instructions += count
+        break
+      end
+      total_instructions
     end
 
     private
