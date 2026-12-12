@@ -4,17 +4,21 @@ module Days
   class Day04
     def initialize(puzzle_input)
       @barcodes = puzzle_input.lines.map(&:strip)
-      @total_instructions = 0
+      @instructions = ""
     end
 
     def part_a
+      total_instructions = 0
       @barcodes.each do |barcode|
         (1..barcode.length).each do |count|
-          letter_set = barcode[0...count]
-          @total_instructions += count if check_letter_sets(barcode, letter_set)
+          @instructions = barcode[0...count]
+          if check_instructions(barcode, @instructions)
+            total_instructions += count
+            break
+          end
         end
       end
-      @total_instructions
+      total_instructions
     end
 
     def part_b
@@ -23,15 +27,15 @@ module Days
 
     private
 
-    def check_letter_sets(barcode, letter_set)
+    def check_instructions(barcode, letter_group)
       (1...barcode.length).each do |repeat|
-        try = letter_set * repeat
+        try = letter_group * repeat
 
         break false unless try.chars.each_with_index do |char, index|
           return true if barcode.chars[index].nil?
 
           if char == "?"
-            letter_set.chars[index] = barcode.chars[index]
+            @instructions.chars[index] = barcode.chars[index]
             char = barcode.chars[index]
           end
 
