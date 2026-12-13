@@ -7,13 +7,13 @@ RSpec.describe "Days::Day05" do
 
   let(:puzzle_input) do
     <<~INPUT
-      placeholder
+      [9] [*9] [/2] [1->9] [oct] [bksp]
     INPUT
   end
 
   describe "#part_a" do
     it "returns the correct value for part A" do
-      expect(day_runner.part_a).to eq "PENDING_A"
+      expect(day_runner.part_a).to eq 4268
     end
   end
 
@@ -23,3 +23,27 @@ RSpec.describe "Days::Day05" do
     end
   end
 end
+
+# example A results
+# 0: (no buttons pushed)
+# 1: [9][oct][bksp]
+# 2: [9][/2][/2]
+# 4: [9][/2]
+# 5: [9][oct][/2]
+# 8: [9][*9][bksp]
+# 9: [9]
+# 11: [9][oct]
+# 13: [9][oct][oct]
+# 36: [9][/2][*9]
+# 40: [9][*9][/2]
+# 49: [9][9][/2]
+# 81: [9][*9]
+# 89: [9][*9][1->9]
+# 99: [9][9]
+# 119: [9][oct][9]
+# 121: [9][*9][oct]
+# 143: [9][9][oct]
+# 729: [9][*9][*9]
+# 819: [9][*9][9]
+# 891: [9][9][*9]
+# 999: [9][9][9]
