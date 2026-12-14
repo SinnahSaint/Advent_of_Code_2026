@@ -4,38 +4,75 @@ module Days
   class Day05
     def initialize(puzzle_input)
       @btns_avail = puzzle_input.split(" ")
-      @btns_avail.push("none")
+      @btns_avail << "none"
       @timer = 0
-      @times_possible = {}
+      @timers_possible = Set[]
     end
 
     def part_a
       # finding every number make-able with three or fewer button presses
       # (then check sum)
       combo = ""
+      puts @btns_avail
       @btns_avail.each do |btn_1|
         @btns_avail.each do |btn_2|
           @btns_avail.each do |btn_3|
-            combo = [btn_1, btn_2, btn_3]
             puts combo
+            combo = [btn_1, btn_2, btn_3]
+            press_btns(combo)
+            @timers_possible << @timer
+            puts "add #{@timer} and get #{@timers_possible}"
             # start at 0 and activate each button to get the total
             # add combo to times possible if total not already there
           end
         end
       end
+      total = 0
+      @timers_possible.each { |timer| total += timer }
+      total
     end
 
-    def all_btns
-      { "[A]" => num_btn(a_num),
-        "[*A]" => multi_btn(a_num),
-        "[/A]" => div_btn(a_num),
-        "[A->B]" => chg_btn(a_num, b_num),
-        "[oct]" => oct_btn,
-        "[bksp]" => bksp_btn, }
+    def press_btns(combo)
+      combo.each do |btn_str|
+        next if btn_str.match(/none/)
+
+        if btn_str.match(/oct/)
+          public_send(:oct_btn)
+          next
+        end
+
+        if btn_str.match(/bksp/)
+          public_send(:bksp_btn)
+          next
+        end
+
+        if btn_str.match(/->/)
+          public_send(:chg_btn, btn_str)
+          next
+        end
+
+        if btn_str.match(/u{0x2A}/u)
+          public_send(:multi_btn, btn_str)
+          next
+        end
+
+        if btn_str.match(/u{0x2F}/u)
+          public_send(:div_btn, btn_str)
+          next
+        end
+
+        public_send(:num_btn, btn_str)
+      end
     end
+
+    # -------------
 
     def oct_btn
-      @timer = @timer
+      # still gotta figure out how to do this one
+      @timer = @timer.divmod(8).join("").to_i
+      # maybe like this?
+      # divmod will return array of whole "eights" and loose "ones"
+      # might be a prob if the whole "eights" is higher than seven
     end
 
     def bksp_btn
@@ -44,23 +81,31 @@ module Days
       @timer.pop
     end
 
-    def num_btn(a_num)
-      if @timer = 0
+    # I know these btn_str.to_i aren't correct
+    # just putting something in for now while working on other stuff
+    def num_btn(btn_str)
+      a_num = btn_str.to_i
+
+      if @timer == 0
         @timer = a_num
       else
         @timer.push(a_num)
       end
     end
 
-    def multi_btn(a_num)
+    def multi_btn(btn_str)
+      a_num = btn_str.to_i
       @timer *= a_num
     end
 
-    def div_btn(a_num)
+    def div_btn(btn_str)
+      a_num = btn_str.to_i
       @timer /= a_num
     end
 
-    def chg_btn(a_num, b_num)
+    def chg_btn(btn_str)
+      a_num = btn_str.to_i[0]
+      b_num = btn_str.to_i[1]
       @timer.gsub(a_num, b_num)
     end
 
@@ -73,3 +118,12 @@ module Days
     attr_reader :puzzle_input
   end
 end
+
+# def all_btns
+#   { "[A]" => num_btn(btn_str),
+#     "[*A]" => multi_btn(btn_str),
+#     "[/A]" => div_btn(btn_str),
+#     "[A->B]" => chg_btn(btn_str),
+#     "[oct]" => oct_btn,
+#     "[bksp]" => bksp_btn, }
+# end
