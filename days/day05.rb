@@ -11,17 +11,16 @@ module Days
 
     def part_a
       # finding every number make-able with three or fewer button presses
-      # (then check sum)
       combo = ""
-      puts @btns_avail
+      puts "buttons available: #{@btns_avail}"
       @btns_avail.each do |btn_1|
         @btns_avail.each do |btn_2|
           @btns_avail.each do |btn_3|
-            puts combo
             combo = [btn_1, btn_2, btn_3]
+            puts "trying combo: #{combo}"
             press_btns(combo)
             @timers_possible << @timer
-            puts "add #{@timer} and get #{@timers_possible}"
+            puts "got #{@timer}. Set is now #{@timers_possible}"
             # start at 0 and activate each button to get the total
             # add combo to times possible if total not already there
           end
@@ -65,10 +64,9 @@ module Days
       end
     end
 
-    # -------------
+    # -------- this is full of maybes
 
     def oct_btn
-      # still gotta figure out how to do this one
       @timer = @timer.divmod(8).join("").to_i
       # maybe like this?
       # divmod will return array of whole "eights" and loose "ones"
@@ -78,10 +76,10 @@ module Days
     def bksp_btn
       return if @timer == 0
 
-      @timer.pop
+      (@timer / 10).to_i # skooches decimal and tosses the fraction
     end
 
-    # I know these btn_str.to_i aren't correct
+    # --------- these btn_str.to_i aren't correct
     # just putting something in for now while working on other stuff
     def num_btn(btn_str)
       a_num = btn_str.to_i
@@ -89,7 +87,7 @@ module Days
       if @timer == 0
         @timer = a_num
       else
-        @timer.push(a_num)
+        (@timer * 10) + a_num # skootches decimal and adds a_num
       end
     end
 
