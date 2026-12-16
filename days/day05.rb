@@ -67,10 +67,10 @@ module Days
     # -------- this is full of maybes
 
     def oct_btn
-      @timer = @timer.divmod(8).join("").to_i
-      # maybe like this?
-      # divmod will return array of whole "eights" and loose "ones"
-      # might be a prob if the whole "eights" is higher than seven
+      @timer = @timer.to_s(8).to_i
+# to string 8 makes a string of the octal digits
+# then to i makes those an integer again for firther maths
+      
     end
 
     def bksp_btn
