@@ -5,7 +5,6 @@ module Days
     def initialize(puzzle_input)
       @btns_avail = puzzle_input.split(" ")
       @btns_avail << "none"
-      @timer = 0
       @timers_possible = Set[]
     end
 
@@ -16,11 +15,12 @@ module Days
       @btns_avail.each do |btn_1|
         @btns_avail.each do |btn_2|
           @btns_avail.each do |btn_3|
+            timer = 0
             combo = [btn_1, btn_2, btn_3]
             puts "trying combo: #{combo}"
-            press_btns(combo)
-            @timers_possible << @timer
-            puts "got #{@timer}. Set is now #{@timers_possible}"
+            press_btns(combo, timer)
+            @timers_possible << timer
+            puts "got #{timer}. Set is now #{@timers_possible}"
             # start at 0 and activate each button to get the total
             # add combo to times possible if total not already there
           end
@@ -31,80 +31,79 @@ module Days
       total
     end
 
-    def press_btns(combo)
+    def press_btns(combo, timer)
       combo.each do |btn_str|
         next if btn_str.match(/none/)
 
         if btn_str.match(/oct/)
-          public_send(:oct_btn)
+          public_send(:oct_btn, timer)
           next
         end
 
         if btn_str.match(/bksp/)
-          public_send(:bksp_btn)
+          public_send(:bksp_btn, timer)
           next
         end
 
         if btn_str.match(/->/)
-          public_send(:chg_btn, btn_str)
+          a_num = btn_str.split("")[1].to_i
+          b_num = btn_str.split("")[4].to_i
+          puts "num A is #{a_num}"
+          puts "num B is #{b_num}"
+          public_send(:chg_btn, a_num, b_num, timer)
           next
         end
 
         if btn_str.match(/u{0x2A}/u)
-          public_send(:multi_btn, btn_str)
+          a_num = btn_str.split("")[2].to_i
+          puts "num A is #{a_num}"
+          public_send(:multi_btn, a_num, timer)
           next
         end
 
         if btn_str.match(/u{0x2F}/u)
-          public_send(:div_btn, btn_str)
+          a_num = btn_str.split("")[2].to_i
+          puts "num A is #{a_num}"
+          public_send(:div_btn, a_num, timer)
           next
+        else
+          a_num = btn_str.split("")[1].to_i
+          puts "num A is #{a_num}"
+          public_send(:num_btn, a_num, timer)
         end
-
-        public_send(:num_btn, btn_str)
       end
     end
 
-    # -------- this is full of maybes
-
-    def oct_btn
-      @timer = @timer.to_s(8).to_i
-# to string 8 makes a string of the octal digits
-# then to i makes those an integer again for firther maths
-      
+    def oct_btn(timer)
+      timer = timer.to_s(8).to_i
+      # to string 8 makes a string of the octal digits
+      # then to i makes those an integer again for firther maths
     end
 
-    def bksp_btn
-      return if @timer == 0
+    def bksp_btn(timer)
+      return if timer == 0
 
-      (@timer / 10).to_i # skooches decimal and tosses the fraction
+      (timer / 10).to_i # skooches decimal and tosses the fraction
     end
 
-    # --------- these btn_str.to_i aren't correct
-    # just putting something in for now while working on other stuff
-    def num_btn(btn_str)
-      a_num = btn_str.to_i
-
-      if @timer == 0
-        @timer = a_num
-      else
-        (@timer * 10) + a_num # skootches decimal and adds a_num
-      end
+    def num_btn(a_num, timer)
+      timer = if timer == 0
+                a_num
+              else
+                (timer * 10) + a_num # skootches decimal and adds a_num
+              end
     end
 
-    def multi_btn(btn_str)
-      a_num = btn_str.to_i
-      @timer *= a_num
+    def multi_btn(a_num, timer)
+      timer *= a_num
     end
 
-    def div_btn(btn_str)
-      a_num = btn_str.to_i
-      @timer /= a_num
+    def div_btn(a_num, timer)
+      timer /= a_num
     end
 
-    def chg_btn(btn_str)
-      a_num = btn_str.to_i[0]
-      b_num = btn_str.to_i[1]
-      @timer.gsub(a_num, b_num)
+    def chg_btn(a_num, b_num, timer)
+      timer = timer.to_s.gsub(a_num.to_s, b_num.to_s).to_i
     end
 
     def part_b
