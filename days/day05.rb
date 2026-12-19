@@ -12,30 +12,26 @@ module Days
     def part_a
       # finding every number make-able with three or fewer button presses
       combo = ""
-      puts "buttons available: #{@btns_avail}"
       @btns_avail.each do |btn_1|
         @btns_avail.each do |btn_2|
           @btns_avail.each do |btn_3|
             combo = [btn_1, btn_2, btn_3]
-            puts "trying combo: #{combo}"
             @timer = 0
             press_btns(combo)
             @timers_possible << @timer
-            puts "got #{@timer}. Set is now #{@timers_possible}"
             # start at 0 and activate each button to get the total
             # add combo to times possible if total not already there
           end
         end
       end
       total = 0
+      puts "Set is now #{@timers_possible.sort}"
       @timers_possible.each { |timer| total += timer }
       total
     end
 
     def press_btns(combo)
       combo.each do |btn_str|
-        puts "btn_str='#{btn_str}'"
-
         next if btn_str.match("none")
 
         if btn_str.match("oct")
@@ -51,27 +47,22 @@ module Days
         if btn_str.match(/->/)
           a_num = btn_str.split("")[1].to_i
           b_num = btn_str.split("")[4].to_i
-          puts "num A is #{a_num}"
-          puts "num B is #{b_num}"
           public_send(:chg_btn, a_num, b_num)
           next
         end
 
         if btn_str.match(/\*/)
           a_num = btn_str.split("")[2].to_i
-          puts "num A is #{a_num}"
           public_send(:multi_btn, a_num)
           next
         end
 
         if btn_str.match(%r{/})
           a_num = btn_str.split("")[2].to_i
-          puts "num A is #{a_num}"
           public_send(:div_btn, a_num)
           next
         else
           a_num = btn_str.split("")[1].to_i
-          puts "num A is #{a_num}"
           public_send(:num_btn, a_num)
           next
         end
