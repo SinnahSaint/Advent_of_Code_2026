@@ -34,6 +34,8 @@ module Days
 
     def press_btns(combo)
       combo.each do |btn_str|
+        puts "btn_str='#{btn_str}'"
+
         next if btn_str.match("none")
 
         if btn_str.match("oct")
@@ -55,14 +57,14 @@ module Days
           next
         end
 
-        if btn_str.match(/u{0x2A}/u)
+        if btn_str.match(/\*/)
           a_num = btn_str.split("")[2].to_i
           puts "num A is #{a_num}"
           public_send(:multi_btn, a_num)
           next
         end
 
-        if btn_str.match(/u{0x2F}/u)
+        if btn_str.match(%r{/})
           a_num = btn_str.split("")[2].to_i
           puts "num A is #{a_num}"
           public_send(:div_btn, a_num)
@@ -85,7 +87,7 @@ module Days
     def bksp_btn
       return if @timer == 0
 
-      @timer = (@timer / 10).to_i # skooches decimal and tosses the fraction
+      @timer /= 10 # skooches decimal and tosses the fraction
     end
 
     def num_btn(a_num)
