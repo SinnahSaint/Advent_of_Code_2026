@@ -25,7 +25,6 @@ module Days
         end
       end
       total = 0
-      puts "Set is now #{@timers_possible.length} long"
       @timers_possible.each { |timer| total += timer }
       total
     end
@@ -102,38 +101,25 @@ module Days
     end
 
     def part_b
-      
-      # finding every number make-able with any button presses then add them together.
-      # (if a button press would result in over 4 digits, it does nothing instead)
-      #
-      # Breadth first search so this will need two sets:
-      #   - One for Possible numbers that gets added together at the end
-      #   - One for the Queue of numbers to be processed
-      @number_queue = Set[]
-      @number_queue << 0
+      number_queue = [0]
 
-      unless number_queue.empty? do
-        @current_number = @number_queue.pop
+      until number_queue.empty?
+        @current_number = number_queue.pop
         @timers_possible << @current_number
-        
+
         @btns_avail.each do |btn_str|
           @timer = @current_number
-          press_btns([btn_str])
-          next if 9999 >= @timer <= 0
-          unless @timers_possible.includes?(@timer){@number_queue<<@timer};
+          combo = [btn_str]
+
+          press_btns(combo)
+
+          next if @timer > 9999
+
+          number_queue << @timer unless @timers_possible.include?(@timer)
         end
       end
+
       @timers_possible.sum
-      # Starting at zero:
-      #   - add current_number to Possible
-      #   - press each button (passing in current_number to process)
-      #     - ignore if negative, over 9999, (or otherwise impossible?)
-      #     - otherwise:
-      #       - if result not in Possible, push to Queue
-      #       - then press next button with same current_number
-      #   - after looping through each button, pop the next current_number off the Queue
-      #   - after Queue empty, add Possible numbers together
-      #
     end
 
     private
@@ -141,4 +127,3 @@ module Days
     attr_reader :puzzle_input
   end
 end
-
