@@ -127,3 +127,6 @@ module Days
     attr_reader :puzzle_input
   end
 end
+
+# Technically correct... the best kind of correct.
+# It is however ugly as sin.
