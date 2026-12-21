@@ -19,7 +19,9 @@ RSpec.describe "Days::Day05" do
 
   describe "#part_b" do
     it "returns the correct value for part B" do
-      expect(day_runner.part_b).to eq "PENDING_B"
+      expect(day_runner.part_b).to eq 35_332_647
+      # I checked and the triangular number is 49_995_000
+      # so it's unfortunately NOT every number from 1 to 9_999
     end
   end
 end

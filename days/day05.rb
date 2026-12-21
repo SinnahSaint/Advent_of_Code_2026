@@ -102,6 +102,13 @@ module Days
     end
 
     def part_b
+      # finding every number make-able with any button presses
+      # then add them together
+      #
+      # (if a button press would result in over 4 digits,
+      # it does nothing instead)
+      #
+      # my only guess is to check each number to see if it can be made?
       "PENDING_B"
     end
 
