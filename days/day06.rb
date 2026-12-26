@@ -7,20 +7,33 @@ module Days
     end
 
     def part_a
-      # Find the center of the web of lights
-      #
-      # Connections aren't directional; 1-2 means the same thing as 2-1.
-      #
-      # Loop through connecting all the things to the other things that they're connected to
-      fixed = untangle(@puzzle_input)
+      connected = untangle(@puzzle_input)
 
-      # EUREKA! no shaving rectangles required!
-      # the only things with only two connections are the four corners
-      # find shortest path from one to the other three
-      # longest will be the diagonal
-      # find shortest path between the two not on that diagonal
-      # the point that exists in both diagonal sets is the center
-      
+      corners = find_corners(connected)
+
+      find_center(corners, connected)
+    end
+
+    def find_center(corners, connected)
+      # I need to figure out how to dikstra my way from one corner to the others
+
+      # find the 3 short_path between corners[0] and the other 3
+      #
+      # diagonal_A = path of longest short_path
+      #
+      # diagonal_B = short_path between corners not in diagonal_A
+      #
+      # center = the only thing in diagonal_A that matches something in diagonal_B
+    end
+
+    def find_corners(input_hash)
+      corners = []
+
+      input_hash.each do |key, value|
+        corners << key if value.size == 2
+      end
+
+      corners
     end
 
     def untangle(input)
