@@ -14,12 +14,13 @@ module Days
       # Loop through connecting all the things to the other things that they're connected to
       fixed = untangle(@puzzle_input)
 
-      # Start shaving the grid byremoving outer layers
-      #   - this may become an issue with a long thin center,
-      #   this can be fixed by looking for the lights with the fewest connections and removing them
-      #   maybe the whole shaving looks like that?
-      #
-      #
+      # EUREKA! no shaving rectangles required!
+      # the only things with only two connections are the four corners
+      # find shortest path from one to the other three
+      # longest will be the diagonal
+      # find shortest path between the two not on that diagonal
+      # the point that exists in both diagonal sets is the center
+      
     end
 
     def untangle(input)
