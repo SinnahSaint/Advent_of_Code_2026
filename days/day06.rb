@@ -9,22 +9,45 @@ module Days
     def part_a
       connected = fully_connect(@puzzle_input)
       corners = filter_lights(connected, 2)
-      edges = filter_lights(connected, 3)
+      edge_lights = filter_lights(connected, 3)
 
       # h'okay, so... I now have the corners and the edges
       # I can start at one corner and walk along finding
       # my way to another corner through the edges. That
       # will give me the info on which corners are connected so I can do the diagonals
-      edges
+      main_edge = find_an_edge(corners, edge_lights)
+      first_corner = main_edge[0]
+      second_corner = main_edge[-1]
+      distance = main_edge.size - 1
 
-      #
-      # find the 3 short_path between corners[0] and the other 3
-      #
-      # diagonal_A = path of longest short_path
-      #
-      # diagonal_B = short_path between corners not in diagonal_A
-      #
-      # center = the only thing in diagonal_A that matches something in diagonal_B
+      puts "first = #{first_corner}"
+      puts "second = #{second_corner}"
+      puts "distance = #{distance}"
+      # Find two corners connected by one edge and then use them
+      # to triangulate the center because this is a square grid of lights
+      # (would need three corners for a rectangle)
+    end
+
+    def find_an_edge(corners, edge_lights)
+      edge = []
+      edge << corners.first
+      light = corners.first
+
+      loop do
+        light.each_index do |i|
+          if corners.keys.include?(light[i])
+            edge << corners[light[i]]
+            return edge
+            # we're done. GTFO
+          else
+            edge << edge_lights[light[i]]
+            light = edge_lights[light[i]]
+            break
+            # we're not done yet but this one is.
+            # get out of here and start the next one
+          end
+        end
+      end
     end
 
     def filter_lights(hash, connections)
