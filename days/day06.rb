@@ -7,16 +7,17 @@ module Days
     end
 
     def part_a
-      connected = untangle(@puzzle_input)
+      connected = fully_connect(@puzzle_input)
+      corners = filter_lights(connected, 2)
+      edges = filter_lights(connected, 3)
 
-      corners = find_corners(connected)
+      # h'okay, so... I now have the corners and the edges
+      # I can start at one corner and walk along finding
+      # my way to another corner through the edges. That
+      # will give me the info on which corners are connected so I can do the diagonals
+      edges
 
-      find_center(corners, connected)
-    end
-
-    def find_center(corners, connected)
-      # I need to figure out how to dikstra my way from one corner to the others
-
+      #
       # find the 3 short_path between corners[0] and the other 3
       #
       # diagonal_A = path of longest short_path
@@ -26,17 +27,17 @@ module Days
       # center = the only thing in diagonal_A that matches something in diagonal_B
     end
 
-    def find_corners(input_hash)
-      corners = []
+    def filter_lights(hash, connections)
+      filtered = {}
 
-      input_hash.each do |key, value|
-        corners << key if value.size == 2
+      hash.each do |key, value|
+        filtered[key] = value if value.size == connections
       end
 
-      corners
+      filtered
     end
 
-    def untangle(input)
+    def fully_connect(input)
       fixed_hash = Hash.new { Set.new }
 
       input.map do |line|
