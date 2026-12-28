@@ -16,35 +16,60 @@ module Days
       # my way to another corner through the edges. That
       # will give me the info on which corners are connected so I can do the diagonals
       main_edge = find_an_edge(corners, edge_lights)
+      puts "main edge = #{main_edge}"
+
       first_corner = main_edge[0]
       second_corner = main_edge[-1]
       distance = main_edge.size - 1
+      # Find two corners connected by one edge and then use them
+      # to triangulate the center because this is a square grid of lights
+      # (would need three corners for a rectangle)
+
+      first_arc = find_arc(connected, first_corner, distance)
+      second_arc = find_arc(connected, second_corner, distance)
+
+      # crossover = find something in second that matches first
 
       puts "first = #{first_corner}"
       puts "second = #{second_corner}"
       puts "distance = #{distance}"
-      # Find two corners connected by one edge and then use them
-      # to triangulate the center because this is a square grid of lights
-      # (would need three corners for a rectangle)
+    end
+
+    def find_arc(grid, start, distance)
+      # depth first search to create array of the points at that distance
     end
 
     def find_an_edge(corners, edge_lights)
+      puts "corners: #{corners}"
+      puts "edge_lights: #{edge_lights}"
+
       edge = []
-      edge << corners.first
-      light = corners.first
+      light = corners.first # ["a", Set["b", "c", "d"]]
+
+      corners = corners.except(light[0])
+
+      edge << light
 
       loop do
-        light.each_index do |i|
-          if corners.keys.include?(light[i])
-            edge << corners[light[i]]
+        # light_name = light[0]
+        # light_links = light[1]
+        puts "light=#{light}"
+        light[1].each do |next_light|
+          if corners.key?(next_light)
+            light = [next_light, corners[next_light]]
+            corners = corners.delete(next_light)
+            edge << light
             return edge
             # we're done. GTFO
-          else
-            edge << edge_lights[light[i]]
-            light = edge_lights[light[i]]
+          elsif edge_lights.key?(next_light)
+            light = [next_light, edge_lights[next_light]]
+            edge_lights.delete(next_light)
+            edge << light
             break
             # we're not done yet but this one is.
             # get out of here and start the next one
+          else
+            next
           end
         end
       end
