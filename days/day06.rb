@@ -28,34 +28,51 @@ module Days
       first_arc = find_arc(connected, first_corner, distance)
       second_arc = find_arc(connected, second_corner, distance)
 
-      # crossover = find something in second that matches first
+      # puts "first = #{first_corner}"
+      # puts "second = #{second_corner}"
+      # puts "distance = #{distance}"
 
-      puts "first = #{first_corner}"
-      puts "second = #{second_corner}"
-      puts "distance = #{distance}"
+      # crossover = find something in second that matches first
+      first_arc.intersection(second_arc).first.to_i
     end
 
-    def find_arc(grid, start, radius)
-      distances_from_start = Hash.new(default_value:infinity)
-      processing = []
-      processing << start
+    # returns array of labels that are exactly radius from start
+    def find_arc(graph, start, radius)
+      # puts "-----"
+      distances_from_start = Hash.new(Float::INFINITY)
+
+      queue = [start]
+      done = []
+      distances_from_start[start.first] = 0
+
       # breadth first crawl/search to find the distances
-      until processing.empty?
-        current, connections = processing.pop
-        # I guess I need to know where "the one I'm figuring out now" came from 
-        # and add one to that but, how to track where it came from is currently unknown
-        # 
-        # next if distances_from_start[current] < "the one I'm figuring out now"
-        # 
-        # Add  current => "the one I'm figuring out now" to distances_from_start
-        #
-        # unless "the one I'm figuring out now" >= radius add the connections 
-        # so we don't add them if they're not needed
-        connections.map(&:>> processing)
+      until queue.empty?
+        # puts "QUEUE: #{queue}"
+        # puts "DONE: #{done}"
+
+        pair = queue.shift
+        current, connections = pair
+
+        connections.each do |connection|
+          new_dist = 1 + distances_from_start[current]
+          next if new_dist > radius
+
+          if new_dist < distances_from_start[connection]
+            # update distance
+            distances_from_start[connection] = new_dist
+          end
+          connection_pair = [connection, graph[connection]]
+          unless done.include?(connection) || queue.include?(connection_pair)
+            # puts "pushing #{connection} onto queue"
+            queue.push(connection_pair)
+          end
+        end
+        done << current
+
       end
       # create the array of just the light labels along the arc
       arc = []
-      distances_from_start.map do |light, distance|
+      distances_from_start.each do |light, distance|
         arc << light if distance == radius
       end
 
