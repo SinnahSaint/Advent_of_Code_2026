@@ -35,8 +35,31 @@ module Days
       puts "distance = #{distance}"
     end
 
-    def find_arc(grid, start, distance)
-      # depth first search to create array of the points at that distance
+    def find_arc(grid, start, radius)
+      distances_from_start = Hash.new(default_value:infinity)
+      processing = []
+      processing << start
+      # breadth first crawl/search to find the distances
+      until processing.empty?
+        current, connections = processing.pop
+        # I guess I need to know where "the one I'm figuring out now" came from 
+        # and add one to that but, how to track where it came from is currently unknown
+        # 
+        # next if distances_from_start[current] < "the one I'm figuring out now"
+        # 
+        # Add  current => "the one I'm figuring out now" to distances_from_start
+        #
+        # unless "the one I'm figuring out now" >= radius add the connections 
+        # so we don't add them if they're not needed
+        connections.map(&:>> processing)
+      end
+      # create the array of just the light labels along the arc
+      arc = []
+      distances_from_start.map do |light, distance|
+        arc << light if distance == radius
+      end
+
+      arc
     end
 
     def find_an_edge(corners, edge_lights)
